@@ -1091,7 +1091,7 @@ footer .sg-seal { width: 110px; height: auto; display: block; margin: 0 auto 12p
 @media (max-width: 768px) { .ba-featured { margin-bottom: 1.5rem; } }
 
 /* --- Mobile header: centered logo + labeled Menu button --- */
-@media (max-width: 1180px) {
+@media (max-width: 1439px) {
     .navbar { padding: 0.75rem 0 0.85rem; }
     .navbar, .nav-container { display: flex; flex-direction: column; align-items: center; }
     .nav-container { padding: 0 1rem; gap: 0; }
@@ -1131,7 +1131,7 @@ footer .sg-seal { width: 110px; height: auto; display: block; margin: 0 auto 12p
 
 /* --- Call / Email buttons inside the phone menu --- */
 .menu-contact { display: none; }
-@media (max-width: 1180px) {
+@media (max-width: 1439px) {
     .nav-links.is-open .menu-contact {
         display: flex;
         flex-direction: column;
@@ -1158,15 +1158,195 @@ footer .sg-seal { width: 110px; height: auto; display: block; margin: 0 auto 12p
 }
 
 
-@media (max-width: 1180px) {
+@media (max-width: 1439px) {
     .nav-links a { white-space: nowrap; }
 }
 
 /* Desktop menu: keep every item on one line */
 .logo, .nav-links a { white-space: nowrap; }
-@media (min-width: 1181px) and (max-width: 1500px) {
+@media (min-width: 1440px) and (max-width: 1500px) {
     .nav-container { padding: 0 1.5rem; }
     .nav-links { gap: 1.3rem; }
     .nav-links a { font-size: 0.95rem; }
 }
-@media (min-width: 1181px) { .nav-container { gap: 2rem; } }
+@media (min-width: 1440px) { .nav-container { gap: 1.5rem; } }
+
+/* --- Ownership badges --- */
+.owner-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 0.85rem;
+}
+.owner-badge {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #b8955a;
+    color: #1c2b3a;
+    background: #faf6ee;
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+}
+
+/* --- Service area cards and town pages --- */
+.hero-compact {
+    min-height: 0;
+    padding: 4.5rem 1.5rem 3.25rem;
+}
+.hero-compact h1 {
+    font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+}
+.local-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.8fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+.prose p { margin-bottom: 1rem; }
+.prose h2 { font-size: 1.85rem; margin: 0 0 0.85rem; }
+.prose h3 { font-size: 1.25rem; margin: 1.6rem 0 0.45rem; }
+.local-photo {
+    margin: 0;
+    background: var(--clr-white);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+.local-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+.local-photo figcaption {
+    padding: 0.9rem 1.1rem 1.15rem;
+    color: var(--clr-text-muted);
+    font-size: 0.9rem;
+}
+.office-card {
+    background: var(--clr-white);
+    border: 1px solid var(--clr-border);
+    border-top: 2px solid #b8955a;
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.4rem;
+    box-shadow: var(--shadow-soft);
+}
+.office-card h2 { font-size: 1.45rem; }
+.office-card p { margin-bottom: 0.7rem; }
+.office-card p:last-child { margin-bottom: 0; }
+.office-card a { color: var(--clr-taupe-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tier-list { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+.tier-list li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--clr-border);
+    color: var(--clr-text-muted);
+}
+.tier-list strong { color: var(--clr-text-dark); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.35rem; }
+.faq-list details { border-bottom: 1px solid var(--clr-border); padding: 0.95rem 0; }
+.faq-list summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--clr-text-dark);
+}
+.faq-list details p { margin: 0.65rem 0 0.15rem; }
+.area-links { display: flex; flex-wrap: wrap; gap: 0.45rem 1.1rem; margin-top: 0.5rem; }
+.area-links a {
+    color: var(--clr-taupe-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.area-crumb { font-size: 0.92rem; margin: 0 0 1.1rem; color: var(--clr-text-muted); }
+.area-crumb a { color: var(--clr-taupe-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ba-note {
+    max-width: 740px;
+    margin: -0.75rem auto 1.75rem;
+    text-align: center;
+    color: var(--clr-text-muted);
+}
+@media (max-width: 800px) {
+    .local-split { grid-template-columns: minmax(0, 1fr); }
+    .local-photo { max-width: 420px; }
+    .hero-actions .btn { width: 100%; }
+}
+
+/* --- Footer service areas --- */
+.footer-areas { min-width: 200px; }
+.footer-areas h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+}
+.footer-areas ul { list-style: none; margin: 0; padding: 0; }
+.footer-areas li { margin: 0 0 0.4rem; }
+.footer-links a,
+.footer-areas a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --- Coastal accent (navy, gold, cream), shared by every main page --- */
+:root {
+    --sg-navy: #1c2b3a;
+    --sg-gold: #b8955a;
+    --sg-gold-soft: #d9c39a;
+    --sg-cream: #faf6ee;
+    --sg-line: rgba(184, 149, 90, .45);
+    --sg-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 16'%3E%3Cpath d='M0 8 Q20 0 40 8 T80 8 T120 8 T160 8 T200 8 T240 8 T280 8 T320 8' fill='none' stroke='%23b8955a' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+html body .top-banner { background: var(--sg-navy); color: var(--sg-cream); border-bottom: 1px solid var(--sg-line); }
+html body .top-banner p { color: inherit; }
+html body .logo .sg-logo-mark { height: 44px; width: auto; display: inline-block; vertical-align: middle; margin-right: .5rem; }
+html body .nav-links a:not(.nav-btn) { text-decoration-line: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+html body .nav-links a:not(.nav-btn):hover,
+html body .nav-links a:not(.nav-btn):focus-visible { text-decoration-color: var(--sg-gold); }
+html body a[href*="saltandglow.app/quote"] { background: var(--sg-gold); border-color: var(--sg-gold); color: var(--sg-navy); }
+html body a[href*="saltandglow.app/quote"]:hover,
+html body a[href*="saltandglow.app/quote"]:focus-visible { background: var(--sg-gold-soft); border-color: var(--sg-gold-soft); color: var(--sg-navy); }
+html body .bg-light { background: var(--sg-cream); }
+html body .py-section + .py-section {
+    background-image: var(--sg-wave);
+    background-repeat: no-repeat;
+    background-position: center 22px;
+    background-size: min(320px, 70%) 16px;
+}
+html body .section-header h2::before {
+    content: ""; display: block; width: 44px; height: 22px; margin: 0 auto 14px;
+    border: 1.5px solid var(--sg-gold); border-bottom: 0; border-radius: 44px 44px 0 0;
+}
+html body .divider { background-color: var(--sg-gold); border-color: var(--sg-gold); }
+html body .pillar-number { color: var(--sg-gold); -webkit-text-fill-color: var(--sg-gold); }
+html body .service-card { border-top: 2px solid var(--sg-gold); }
+html body .service-card:hover { border-top-color: var(--sg-gold-soft); transform: translateY(-3px); }
+html body .rating-stars i { color: var(--sg-gold); }
+html body .average-rating { color: var(--sg-navy); }
+html body .about-image { outline: 1px solid var(--sg-gold); outline-offset: 6px; }
+html body footer { background: var(--sg-navy); color: var(--sg-cream); border-top: 2px solid var(--sg-gold); }
+html body footer h3,
+html body footer p,
+html body footer li { color: var(--sg-cream); }
+html body footer .footer-bottom { border-top-color: var(--sg-line); }
+html body footer .footer-bottom p { opacity: .8; }
+html body footer .sg-seal { width: 110px; height: auto; display: block; margin: 0 auto 12px; }
+html body .sg-footer-legal { margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; font-size: .9rem; flex-wrap: wrap; }
+html body .sg-footer-legal a { color: var(--sg-gold-soft); text-decoration: none; }
+html body .sg-footer-legal a:hover { color: var(--sg-cream); text-decoration: underline; }
+html body .sg-footer-legal span { color: var(--sg-cream); opacity: .5; }
+html body footer .footer-areas a,
+html body footer .footer-links a { color: var(--sg-gold-soft); }
+html body footer .footer-areas a:hover,
+html body footer .footer-links a:hover { color: var(--sg-cream); }
+html body a:focus-visible { outline: 2px solid var(--sg-gold); outline-offset: 3px; }
+::selection { background: var(--sg-gold-soft); color: var(--sg-navy); }
+@media (prefers-reduced-motion: no-preference) {
+    html body .nav-links a:not(.nav-btn) { transition: text-decoration-color .2s ease; }
+    html body a[href*="saltandglow.app/quote"] { transition: background-color .2s ease; }
+    html body .service-card { transition: transform .2s ease, border-color .2s ease; }
+}

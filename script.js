@@ -106,11 +106,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!reviewsShowcase) return;
 
         try {
-            const response = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?fields=reviews,rating`, {
+            const response = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?fields=reviews,rating,userRatingCount`, {
                 method: 'GET',
                 headers: {
                     'X-Goog-Api-Key': API_KEY,
-                    'X-Goog-FieldMask': 'reviews,rating'
+                    'X-Goog-FieldMask': 'reviews,rating,userRatingCount'
                 }
             });
             
@@ -121,9 +121,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const place = await response.json();
 
             if (place.reviews && place.reviews.length > 0) {
-                // Update Overview
+                // Show the live Google rating only when Google returns one. Never invent a count.
                 if (avgRatingDisplay && place.rating) {
-                    avgRatingDisplay.textContent = place.rating.toFixed(1);
+                    avgRatingDisplay.hidden = false;
+                    avgRatingDisplay.textContent = Number(place.rating).toFixed(1);
+                    var stars = document.getElementById('rating-stars');
+                    if (stars) stars.hidden = false;
+                    var caption = document.getElementById('rating-caption');
+                    if (caption && place.userRatingCount) {
+                        caption.textContent = 'From ' + place.userRatingCount + ' Google reviews';
+                    } else if (caption) {
+                        caption.textContent = 'Live Google rating';
+                    }
                 }
 
                 // Render Reviews
