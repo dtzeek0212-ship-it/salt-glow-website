@@ -1,14 +1,43 @@
 /* ===== SALT & GLOW HOLIDAY LAYER =====
-   Jingle bell garland under the menu, twinkling snowfall in the hero,
+   Christmas: jingle bell garland under the menu, twinkling snowfall in the hero,
    a gift certificate banner, and a footer greeting.
-   Shows Dec 1 through Jan 2 (Eastern time), then turns itself off.
+   New Year: slim gold sparkle line, gentle gold sparkles in the hero, a greeting
+   banner, and a footer greeting.
+   Christmas shows Dec 1 through Dec 25 (Eastern time). New Year shows Dec 26
+   through Jan 2 (Eastern time), then everything turns itself off.
+   Preview (does not change a normal visit): ?holidayPreview=christmas,
+   ?holidayPreview=newyear, or ?holidayPreview=off.
    To remove early: delete this file and its <script src="holiday.js"> tags. */
 (function () {
     var now = Date.now();
-    var start = Date.parse('2026-12-01T05:00:00Z'); // Dec 1, 12:00am ET
-    var end = Date.parse('2027-01-03T05:00:00Z');   // after Jan 2, 11:59pm ET
-    if (now < start || now >= end) return;
+    var christmasStart = Date.parse('2026-12-01T05:00:00Z'); // Dec 1, 12:00am ET
+    var newYearStart = Date.parse('2026-12-26T05:00:00Z');   // Dec 26, 12:00am ET
+    var seasonEnd = Date.parse('2027-01-03T05:00:00Z');      // after Jan 2, 11:59pm ET
 
+    function previewChoice() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            if (!params.has('holidayPreview')) return '';
+            return String(params.get('holidayPreview') || '').toLowerCase();
+        } catch (err) {
+            return '';
+        }
+    }
+
+    var preview = previewChoice();
+    var theme = '';
+    if (preview === 'christmas' || preview === 'newyear' || preview === 'off') {
+        theme = preview;
+    } else if (now >= christmasStart && now < newYearStart) {
+        theme = 'christmas';
+    } else if (now >= newYearStart && now < seasonEnd) {
+        theme = 'newyear';
+    }
+
+    if (theme === 'christmas') showChristmas();
+    else if (theme === 'newyear') showNewYear();
+
+    function showChristmas() {
     var bellTile = "data:image/svg+xml," + encodeURIComponent(
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34'>" +
         // gold rope swag
@@ -161,4 +190,105 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
     else build();
+    }
+
+    function showNewYear() {
+        var sparkleTile = "data:image/svg+xml," + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 18'>" +
+            "<path d='M0 9 H140' fill='none' stroke='#b8955a' stroke-width='1'/>" +
+            "<path d='M0 9 H140' fill='none' stroke='#d9c39a' stroke-width='0.6' stroke-dasharray='1.5 4'/>" +
+            "<path d='M70 2.2 L71.5 9 L70 15.8 L68.5 9 Z' fill='#d4af37'/>" +
+            "<path d='M63.4 9 L70 7.6 L76.6 9 L70 10.4 Z' fill='#d4af37'/>" +
+            "<circle cx='70' cy='9' r='1.15' fill='#faf6ee'/>" +
+            "<circle cx='22' cy='9' r='1.15' fill='#d9c39a'/>" +
+            "<circle cx='118' cy='9' r='1.15' fill='#d9c39a'/>" +
+            "<path d='M40 6.2 L40.7 9 L40 11.8 L39.3 9 Z' fill='#b8955a'/>" +
+            "<path d='M100 6.2 L100.7 9 L100 11.8 L99.3 9 Z' fill='#b8955a'/>" +
+            "</svg>");
+
+        var starUrl = "data:image/svg+xml," + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>" +
+            "<circle cx='12' cy='12' r='5.4' fill='#d4af37' opacity='.18'/>" +
+            "<path d='M12 2.4 L13.3 10.7 L21.6 12 L13.3 13.3 L12 21.6 L10.7 13.3 L2.4 12 L10.7 10.7 Z' fill='#d4af37'/>" +
+            "<path d='M12 6.2 L12.7 11.3 L17.8 12 L12.7 12.7 L12 17.8 L11.3 12.7 L6.2 12 L11.3 11.3 Z' fill='#faf6ee' opacity='.85'/>" +
+            "</svg>");
+        var glowUrl = "data:image/svg+xml," + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>" +
+            "<circle cx='12' cy='12' r='3.2' fill='#d9c39a' opacity='.9'/>" +
+            "<circle cx='12' cy='12' r='6.4' fill='#d4af37' opacity='.22'/>" +
+            "</svg>");
+
+        var css =
+            ".navbar{border-bottom:0}" +
+            ".navbar::after{content:'';position:absolute;left:0;right:0;bottom:-16px;height:18px;" +
+            "background:url(\"" + sparkleTile + "\") repeat-x center top/140px 18px;pointer-events:none;z-index:2}" +
+            "@media (max-width:600px){.navbar::after{bottom:-13px;height:15px;background-size:112px 15px}}" +
+            "#sg-newyear-banner{display:block;background:#1c2b3a;color:#faf6ee;text-align:center;" +
+            "padding:8px 16px;font-weight:500;font-size:.92rem;letter-spacing:.2px;" +
+            "border-bottom:1px solid rgba(184,149,90,.45)}" +
+            ".sg-ny-sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}" +
+            ".hero>*:not(.sg-ny-sparkles){position:relative;z-index:1}" +
+            ".sg-ny-spark{position:absolute;width:var(--size);height:var(--size);pointer-events:none;" +
+            "background:url(\"" + starUrl + "\") center/contain no-repeat;" +
+            "animation:sg-ny-twinkle var(--tw,5s) ease-in-out infinite;animation-delay:var(--tw-delay,0s);" +
+            "opacity:var(--dim,.55)}" +
+            ".sg-ny-spark.sg-ny-glow{background-image:url(\"" + glowUrl + "\")}" +
+            "@keyframes sg-ny-twinkle{0%,100%{opacity:var(--dim,.5);transform:scale(.92)}" +
+            "50%{opacity:1;transform:scale(1)}}" +
+            "@media (prefers-reduced-motion:reduce){.sg-ny-spark{animation:none;display:none}}" +
+            ".sg-newyear-note{font-family:var(--font-heading,serif);color:var(--sg-gold-soft,#d9c39a)!important;" +
+            "font-size:1.05rem;opacity:1!important;margin-bottom:.5rem}";
+
+        var style = document.createElement('style');
+        style.id = 'sg-newyear-style';
+        style.textContent = css;
+        document.head.appendChild(style);
+
+        function build() {
+            var top = document.querySelector('.top-banner');
+            if (top && !document.getElementById('sg-newyear-banner')) {
+                var banner = document.createElement('p');
+                banner.id = 'sg-newyear-banner';
+                banner.textContent = 'Happy New Year. Wishing you a warm and peaceful start.';
+                top.insertAdjacentElement('afterend', banner);
+            }
+
+            var hero = document.querySelector('.hero');
+            if (hero && !hero.querySelector('.sg-ny-sparkles')) {
+                var layer = document.createElement('div');
+                layer.className = 'sg-ny-sparkles';
+                layer.setAttribute('aria-hidden', 'true');
+                var mobile = window.innerWidth < 600;
+                var count = mobile ? 12 : 22;
+                for (var i = 0; i < count; i++) {
+                    var spark = document.createElement('span');
+                    var glow = Math.random() < 0.38;
+                    spark.className = 'sg-ny-spark' + (glow ? ' sg-ny-glow' : '');
+                    var size = glow
+                        ? (mobile ? 6 + Math.random() * 4 : 7 + Math.random() * 5)
+                        : (mobile ? 9 + Math.random() * 6 : 11 + Math.random() * 8);
+                    spark.style.left = (4 + Math.random() * 92).toFixed(1) + '%';
+                    spark.style.top = (6 + Math.random() * 84).toFixed(1) + '%';
+                    spark.style.setProperty('--size', size.toFixed(1) + 'px');
+                    spark.style.setProperty('--dim', (0.38 + Math.random() * 0.28).toFixed(2));
+                    var tw = 3.8 + Math.random() * 3.2;
+                    spark.style.setProperty('--tw', tw.toFixed(2) + 's');
+                    spark.style.setProperty('--tw-delay', (-Math.random() * tw).toFixed(2) + 's');
+                    layer.appendChild(spark);
+                }
+                hero.insertBefore(layer, hero.firstChild);
+            }
+
+            var fb = document.querySelector('footer .footer-bottom');
+            if (fb && !fb.querySelector('.sg-newyear-note')) {
+                var note = document.createElement('p');
+                note.className = 'sg-newyear-note';
+                note.textContent = 'Happy New Year from Dave and Ashtyn and the Salt & Glow team';
+                fb.insertBefore(note, fb.firstChild);
+            }
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+        else build();
+    }
 })();
