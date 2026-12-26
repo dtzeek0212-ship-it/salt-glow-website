@@ -135,48 +135,54 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Render Reviews
-                let html = '';
-                place.reviews.forEach(review => {
-                    const date = review.relativePublishTimeDescription;
-                    const name = review.authorAttribution?.displayName || 'Unknown';
-                    const rating = review.rating || 5;
-                    const reviewText = review.text?.text || '';
-                    const photoUrl = review.authorAttribution?.photoUri;
-                    
-                    const initial = name.charAt(0).toUpperCase();
-                    const avatarHtml = photoUrl 
-                        ? `<img src="${photoUrl}" alt="${name}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">` 
-                        : initial;
+                // Render only 5-star review cards. Overall rating and count stay live from Google.
+                const fiveStarReviews = place.reviews.filter(review => review.rating === 5);
 
-                    let starsHtml = '';
-                    for (let j = 0; j < 5; j++) {
-                        if (j < rating) {
-                            starsHtml += '<i class="fa-solid fa-star"></i>';
-                        } else {
-                            starsHtml += '<i class="fa-regular fa-star"></i>';
+                if (fiveStarReviews.length > 0) {
+                    let html = '';
+                    fiveStarReviews.forEach(review => {
+                        const date = review.relativePublishTimeDescription;
+                        const name = review.authorAttribution?.displayName || 'Unknown';
+                        const rating = review.rating || 5;
+                        const reviewText = review.text?.text || '';
+                        const photoUrl = review.authorAttribution?.photoUri;
+                        
+                        const initial = name.charAt(0).toUpperCase();
+                        const avatarHtml = photoUrl 
+                            ? `<img src="${photoUrl}" alt="${name}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">` 
+                            : initial;
+
+                        let starsHtml = '';
+                        for (let j = 0; j < 5; j++) {
+                            if (j < rating) {
+                                starsHtml += '<i class="fa-solid fa-star"></i>';
+                            } else {
+                                starsHtml += '<i class="fa-regular fa-star"></i>';
+                            }
                         }
-                    }
 
-                    html += `
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="reviewer-avatar" style="overflow:hidden;">${avatarHtml}</div>
-                                <div class="reviewer-info">
-                                    <strong>${name}</strong>
-                                    <span>Google Reviewer</span>
+                        html += `
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-avatar" style="overflow:hidden;">${avatarHtml}</div>
+                                    <div class="reviewer-info">
+                                        <strong>${name}</strong>
+                                        <span>Google Reviewer</span>
+                                    </div>
+                                    <div class="review-date">${date}</div>
                                 </div>
-                                <div class="review-date">${date}</div>
+                                <div class="review-stars">
+                                    ${starsHtml}
+                                </div>
+                                <p>"${reviewText}"</p>
                             </div>
-                            <div class="review-stars">
-                                ${starsHtml}
-                            </div>
-                            <p>"${reviewText}"</p>
-                        </div>
-                    `;
-                });
+                        `;
+                    });
 
-                reviewsShowcase.innerHTML = html;
+                    reviewsShowcase.innerHTML = html;
+                } else {
+                    reviewsShowcase.innerHTML = '<div style="text-align: center; color: var(--clr-text-muted); padding: 2rem;"><p>No reviews yet. Be the first!</p></div>';
+                }
 
             } else {
                 reviewsShowcase.innerHTML = '<div style="text-align: center; color: var(--clr-text-muted); padding: 2rem;"><p>No reviews yet. Be the first!</p></div>';
