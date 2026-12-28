@@ -201,3 +201,110 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Keep footer copyright year current
 document.querySelectorAll('.sg-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+// Last-minute short-clean openings banner. Slots drop off at their start time (Eastern).
+(function () {
+    var slots = [
+        { label: 'Tue Dec 29 (1:00 to 3:30 PM)', until: Date.parse('2026-12-29T18:00:00Z') },
+        { label: 'Thu Dec 31 (1:45 to 3:45 PM)', until: Date.parse('2026-12-31T18:45:00Z') },
+        { label: 'Fri Jan 1 (12:30 to 3:30 PM)', until: Date.parse('2027-01-01T18:00:00Z') }
+    ];
+
+    function remainingLabels(now) {
+        return slots.filter(function (slot) { return now < slot.until; }).map(function (slot) { return slot.label; });
+    }
+
+    function formatMessage(labels) {
+        if (labels.length === 3) {
+            return 'Limited short-clean openings this week: ' + labels[0] + ', ' + labels[1] + ', and ' + labels[2] + '.';
+        }
+        if (labels.length === 2) {
+            return 'Limited short-clean openings this week: ' + labels[0] + ' and ' + labels[1] + '.';
+        }
+        if (labels.length === 1) {
+            return 'Limited short-clean opening this week: ' + labels[0] + '.';
+        }
+        return '';
+    }
+
+    function injectStyles() {
+        if (document.getElementById('sg-openings-style')) return;
+        var style = document.createElement('style');
+        style.id = 'sg-openings-style';
+        style.textContent =
+            '#sg-openings-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;' +
+            'gap:8px 14px;width:100%;box-sizing:border-box;margin:0;padding:8px 16px;' +
+            'background:linear-gradient(90deg,#b8955a 0%,#c9a76a 50%,#b8955a 100%);' +
+            'color:#1c2b3a;text-align:center;border-bottom:1px solid rgba(28,43,58,0.18);' +
+            'font-weight:600;font-size:.92rem;letter-spacing:.2px;line-height:1.35}' +
+            '#sg-openings-banner p{margin:0;color:#1c2b3a;font-weight:600}' +
+            'html body #sg-openings-banner a[href*="saltandglow.app/quote"]{' +
+            'display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;' +
+            'background:#1c2b3a;border:0;color:#faf6ee;text-decoration:none;font-weight:600;' +
+            'font-size:.82rem;line-height:1.2;padding:6px 14px;border-radius:999px;white-space:nowrap}' +
+            'html body #sg-openings-banner a[href*="saltandglow.app/quote"]:hover,' +
+            'html body #sg-openings-banner a[href*="saltandglow.app/quote"]:focus-visible{' +
+            'background:#26384b;border-color:#26384b;color:#faf6ee}' +
+            '@media (max-width:700px){#sg-openings-banner{flex-direction:column;padding:10px 16px 12px;gap:8px;font-size:.88rem}' +
+            '#sg-openings-banner p{max-width:22.5rem}}';
+        document.head.appendChild(style);
+    }
+
+    function placementAnchor() {
+        return document.getElementById('sg-newyear-banner') ||
+            document.getElementById('sg-holiday-banner') ||
+            document.querySelector('.top-banner');
+    }
+
+    function placeBanner(banner) {
+        var anchor = placementAnchor();
+        if (!anchor || !banner) return;
+        if (banner.previousElementSibling !== anchor) {
+            anchor.insertAdjacentElement('afterend', banner);
+        }
+    }
+
+    function render() {
+        var labels = remainingLabels(Date.now());
+        var existing = document.getElementById('sg-openings-banner');
+        if (!labels.length) {
+            if (existing) existing.remove();
+            return;
+        }
+        if (!document.querySelector('.top-banner') && !document.getElementById('sg-newyear-banner')) return;
+
+        injectStyles();
+        var banner = existing;
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.id = 'sg-openings-banner';
+            var copy = document.createElement('p');
+            copy.textContent = formatMessage(labels);
+            var cta = document.createElement('a');
+            cta.href = 'https://saltandglow.app/quote';
+            cta.target = '_blank';
+            cta.rel = 'noopener noreferrer';
+            cta.textContent = 'Request Quote';
+            banner.appendChild(copy);
+            banner.appendChild(cta);
+        } else {
+            var existingCopy = banner.querySelector('p');
+            if (existingCopy) existingCopy.textContent = formatMessage(labels);
+        }
+        placeBanner(banner);
+    }
+
+    function start() {
+        render();
+        if (!document.body) return;
+        var observer = new MutationObserver(function () {
+            var banner = document.getElementById('sg-openings-banner');
+            if (banner) placeBanner(banner);
+            else render();
+        });
+        observer.observe(document.body, { childList: true });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
