@@ -205,7 +205,6 @@ document.querySelectorAll('.sg-year').forEach(function (el) { el.textContent = n
 // Last-minute short-clean openings banner. Slots drop off at their start time (Eastern).
 (function () {
     var slots = [
-        { label: 'Tue Dec 29 (1:00 to 3:30 PM)', until: Date.parse('2026-12-29T18:00:00Z') },
         { label: 'Thu Dec 31 (1:45 to 3:45 PM)', until: Date.parse('2026-12-31T18:45:00Z') },
         { label: 'Fri Jan 1 (12:30 to 3:30 PM)', until: Date.parse('2027-01-01T18:00:00Z') }
     ];
