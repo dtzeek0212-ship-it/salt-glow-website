@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/areas/huntingtown.html",
+      "destination": "/areas/south-county.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/areas/huntingtown.html/",
+      "destination": "/areas/south-county.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/areas/huntingtown",
+      "destination": "/areas/south-county.html",
+      "statusCode": 301
+    }
+  ]
+}

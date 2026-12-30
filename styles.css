@@ -214,7 +214,9 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1.35rem 1.6rem;
 }
 
 .nav-links a {
@@ -1208,8 +1210,12 @@ footer .sg-seal { width: 110px; height: auto; display: block; margin: 0 auto 12p
     align-items: start;
 }
 .prose p { margin-bottom: 1rem; }
-.prose h2 { font-size: 1.85rem; margin: 0 0 0.85rem; }
+.prose h2 { font-size: 1.85rem; margin: 1.75rem 0 0.85rem; }
 .prose h3 { font-size: 1.25rem; margin: 1.6rem 0 0.45rem; }
+.container.prose { max-width: 860px; }
+.prose ul, .prose ol { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.prose li { margin: 0 0 0.45rem; color: var(--clr-text-muted); }
+.prose a { color: var(--clr-taupe-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .local-photo {
     margin: 0;
     background: var(--clr-white);
@@ -1279,15 +1285,16 @@ footer .sg-seal { width: 110px; height: auto; display: block; margin: 0 auto 12p
 }
 
 /* --- Footer service areas --- */
-.footer-areas { min-width: 200px; }
-.footer-areas h3 {
+.footer-areas, .footer-services { min-width: 200px; }
+.footer-areas h3, .footer-services h3 {
     font-size: 1.15rem;
     margin-bottom: 0.75rem;
 }
-.footer-areas ul { list-style: none; margin: 0; padding: 0; }
-.footer-areas li { margin: 0 0 0.4rem; }
+.footer-areas ul, .footer-services ul { list-style: none; margin: 0; padding: 0; }
+.footer-areas li, .footer-services li { margin: 0 0 0.4rem; }
 .footer-links a,
-.footer-areas a {
+.footer-areas a,
+.footer-services a {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -1340,8 +1347,10 @@ html body .sg-footer-legal a { color: var(--sg-gold-soft); text-decoration: none
 html body .sg-footer-legal a:hover { color: var(--sg-cream); text-decoration: underline; }
 html body .sg-footer-legal span { color: var(--sg-cream); opacity: .5; }
 html body footer .footer-areas a,
+html body footer .footer-services a,
 html body footer .footer-links a { color: var(--sg-gold-soft); }
 html body footer .footer-areas a:hover,
+html body footer .footer-services a:hover,
 html body footer .footer-links a:hover { color: var(--sg-cream); }
 html body a:focus-visible { outline: 2px solid var(--sg-gold); outline-offset: 3px; }
 ::selection { background: var(--sg-gold-soft); color: var(--sg-navy); }
