@@ -27,7 +27,7 @@
         rel="stylesheet">
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="styles.css?v=18">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17995195801"></script>
@@ -39,13 +39,133 @@
       gtag('config', 'AW-17995195801');
     </script>
     <script src="holiday.js?v=3"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://saltandglowcleaning.com/services.html#service",
+          "name": "Cleaning Services in Deale & South County, MD",
+          "serviceType": "House cleaning",
+          "description": "Recurring house cleaning, deep cleans, move-in and move-out cleaning, and small office or storefront cleaning.",
+          "url": "https://saltandglowcleaning.com/services.html",
+          "provider": {
+            "@id": "https://saltandglowcleaning.com/#business"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Deale, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Churchton, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Shady Side, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Lothian, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Edgewater, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Annapolis, MD"
+            },
+            {
+              "@type": "Place",
+              "name": "South County, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Chesapeake Beach, MD"
+            },
+            {
+              "@type": "City",
+              "name": "North Beach, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Dunkirk, MD"
+            },
+            {
+              "@type": "City",
+              "name": "Owings, MD"
+            }
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Cleaning services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Recurring house cleaning",
+                  "url": "https://saltandglowcleaning.com/recurring-house-cleaning.html"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Deep cleaning",
+                  "url": "https://saltandglowcleaning.com/deep-cleaning.html"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Move-in and move-out cleaning",
+                  "url": "https://saltandglowcleaning.com/services.html#move-in"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Small office and storefront cleaning",
+                  "url": "https://saltandglowcleaning.com/office-storefront-cleaning.html"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://saltandglowcleaning.com/services.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://saltandglowcleaning.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services",
+              "item": "https://saltandglowcleaning.com/services.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
 
     <!-- Top Banner -->
     <div class="top-banner">
-        <p>Veteran Owned • Women Owned • Military Spouse Owned • Licensed and Insured • Anne Arundel &amp; Calvert County</p>
+        <p>Military family-owned • Licensed and Insured • Anne Arundel &amp; Calvert County</p>
     </div>
 
     <!-- Navigation -->
@@ -53,11 +173,12 @@
         <div class="nav-container">
             <a href="index.html" class="logo">
                 <img src="images/sg-monogram.png" alt="" class="sg-logo-mark"
-                    onerror="this.outerHTML='<span class=&quot;logo-icon&quot;><i class=&quot;fa-solid fa-sparkles&quot;></i></span>'">
+                    onerror="this.outerHTML='<span class=&quot;logo-icon&quot;><i class=&quot;fa-solid fa-sparkles&quot; aria-hidden=&quot;true&quot;></i></span>'">
                 Salt & Glow <span>Cleaning LLC.</span>
             </a>
             <div class="nav-links">
                 <a href="index.html#services">Services</a>
+                <a href="/areas/south-county.html">Service Areas</a>
                 <a href="index.html#our-work">Our Work</a>
                 <a href="index.html#about">Why Us</a>
                 <a href="index.html#about-us">Our Story</a>
@@ -69,7 +190,7 @@
                     <a href="tel:+14433339335" class="menu-contact-btn"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call (443) 333-9335</a>
                     <a href="mailto:saltandglow.clean@gmail.com" class="menu-contact-btn"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email Us</a>
                 </div>
-                <a href="https://saltandglow.app/quote" target="_blank" rel="noopener noreferrer" class="nav-btn">Get Your Custom Quote</a>
+                <a href="https://saltandglow.app/quote" target="_blank" rel="noopener noreferrer" class="nav-btn">Request Quote</a>
             </div>
             <!-- Mobile Menu Toggle -->
             <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
@@ -81,9 +202,12 @@
     <!-- Hero Section -->
     <header class="hero" style="min-height: 40vh; display: flex; align-items: center;">
         <div class="hero-content" style="padding-top: 8rem; padding-bottom: 4rem;">
-            <span class="subtitle">Comprehensive Solutions</span>
-            <h1>Our Services</h1>
-            <p>Detailed cleaning options tailored to your home's unique needs.</p>
+            <span class="subtitle">Weekday cleaning from Deale, MD</span>
+            <h1>House Cleaning Services in Deale &amp; South County, MD</h1>
+            <p>We're a military family-owned cleaning company in Deale. Here is what we do in homes, small offices, and storefronts.</p>
+            <div class="hero-actions">
+                <a href="https://saltandglow.app/quote" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Request Quote</a>
+            </div>
         </div>
     </header>
 
@@ -91,6 +215,7 @@
     <!-- Detailed Checklists Section -->
     <section class="checklists-section py-section bg-light">
         <div class="container">
+            <p class="area-crumb"><a href="/">Home</a> / Services</p>
             <div class="section-header">
                 <h2>Service Breakdowns</h2>
                 <div class="divider"></div>
@@ -100,6 +225,7 @@
             <!-- Routine Cleaning Table -->
             <div id="routine" class="table-container glass-panel" style="margin-bottom: 4rem;">
                 <h3 style="text-align: center; margin-bottom: 0.5rem; font-size: 2rem;"><i class="fa-solid fa-sparkles"></i> Routine Cleaning Services</h3>
+                <p style="text-align: center; margin-bottom: 1.25rem;"><a href="/recurring-house-cleaning.html">Learn more about recurring house cleaning</a></p>
                 <p style="text-align: center; color: var(--clr-text-muted); margin-bottom: 2.5rem; max-width: 600px; margin-inline: auto; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;">
                     Designed to maintain a clean, comfortable, and welcoming home through recurring weekly, bi-weekly, or monthly service.
                 </p>
@@ -137,6 +263,7 @@
             <!-- Deep Cleaning Table -->
             <div id="deep" class="table-container glass-panel" style="margin-bottom: 4rem;">
                 <h3 style="text-align: center; margin-bottom: 0.5rem; font-size: 2rem;"><i class="fa-solid fa-hands-bubbles"></i> Deep Cleaning Services</h3>
+                <p style="text-align: center; margin-bottom: 1.25rem;"><a href="/deep-cleaning.html">Compare our deep cleaning options</a></p>
                 <p style="text-align: center; color: var(--clr-text-muted); margin-bottom: 2.5rem; max-width: 800px; margin-inline: auto; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;">
                     Every home is different, which is why we offer three levels of deep cleaning: Refresh, Signature, and Transformation. Whether you're looking for a seasonal reset, detailed top-to-bottom cleaning, or a complete home refresh, we'll help you choose the service that's right for you.
                 </p>
@@ -230,6 +357,7 @@
             <!-- Commercial & Airbnb Section -->
             <div id="commercial" class="table-container glass-panel" style="margin-bottom: 4rem;">
                 <h3 style="text-align: center; margin-bottom: 0.5rem; font-size: 2rem;"><i class="fa-solid fa-building"></i> Commercial & Airbnb Cleaning</h3>
+                <p style="text-align: center; margin-bottom: 1.25rem;"><a href="/office-storefront-cleaning.html">Learn more about small office and storefront cleaning</a></p>
                 <p style="text-align: center; color: var(--clr-text-muted); margin-bottom: 2rem; max-width: 800px; margin-inline: auto; line-height: 1.6; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">
                     Elevate your property's professional image with reliable, high-standard turnover and maintenance cleaning.
                 </p>
@@ -281,7 +409,7 @@
                     
                     <h4 style="margin-bottom: 1rem; color: var(--clr-taupe-dark); font-size: 1.2rem;">Our Commitment to Responsible Removal:</h4>
                     <ul style="list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
-                        <li style="margin-bottom: 0.5rem;"><strong>Eco-Friendly Sorting:</strong> We don't just take everything to the dump. We actively sort items to keep as much out of local landfills as possible.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Sorting:</strong> We don't just take everything to the dump. We actively sort items to keep as much out of local landfills as possible.</li>
                         <li style="margin-bottom: 0.5rem;"><strong>Charitable Donation:</strong> Gently used clothing, furniture, and household goods are transported to local charities and donation centers to find a second home.</li>
                         <li style="margin-bottom: 0.5rem;"><strong>Bulky Item Hauling:</strong> Safe removal of old mattresses, broken appliances, outdated electronics, and heavy furniture straight from your home.</li>
                     </ul>
@@ -292,31 +420,54 @@
 
 
 
+
+    <section class="py-section">
+        <div class="container prose">
+            <h2>Tell us what needs cleaning</h2>
+            <p>Send us your address and the kind of cleaning you need. First-time clients get $25 off. See <a href="/areas/south-county.html">all the towns we serve</a>.</p>
+            <div class="cta-row">
+                <a href="https://saltandglow.app/quote" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Request Quote</a>
+                <a href="tel:+14433339335" class="btn btn-outline">Call or text (443) 333-9335</a>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
             <div class="footer-brand">
-                <img src="images/sg-seal.png" alt="Salt & Glow Cleaning LLC seal, Deale, MD" class="sg-seal"
-                    onerror="this.outerHTML='<span class=&quot;logo-icon&quot;><i class=&quot;fa-solid fa-sparkles&quot;></i></span>'">
+                <img src="images/sg-seal.png" alt="" class="sg-seal"
+                    onerror="this.outerHTML='<span class=&quot;logo-icon&quot;><i class=&quot;fa-solid fa-sparkles&quot; aria-hidden=&quot;true&quot;></i></span>'">
                 <h3>Salt & Glow Cleaning LLC</h3>
                 <p>Refined Housekeeping Service</p>
             </div>
             <div class="footer-links">
                 <p>5720 Deale Churchton Rd, Unit A, Deale, MD 20751</p>
                 <p><a href="tel:+14433339335">(443) 333-9335</a></p>
-                <p>Veteran Owned • Women Owned • Military Spouse Owned</p>
+                <p>Military family-owned</p>
                 <p>Licensed and Insured</p>
             </div>
             <div class="footer-areas">
                 <h3>Service Areas</h3>
+                                <ul>
+                    <li><a href="/areas/deale.html">Deale</a></li>
+                    <li><a href="/areas/churchton.html">Churchton</a></li>
+                    <li><a href="/areas/shady-side.html">Shady Side</a></li>
+                    <li><a href="/areas/lothian.html">Lothian</a></li>
+                    <li><a href="/areas/edgewater.html">Edgewater</a></li>
+                    <li><a href="/areas/annapolis.html">Annapolis</a></li>
+                    <li><a href="/areas/dunkirk.html">Dunkirk</a></li>
+                    <li><a href="/areas/owings.html">Owings</a></li>
+                    <li><a href="/areas/chesapeake-beach.html">Chesapeake Beach &amp; North Beach</a></li>
+                    <li><a href="/areas/south-county.html">South County &amp; all service areas</a></li>
+                </ul>
+            </div>
+            <div class="footer-services">
+                <h3>Cleaning Services</h3>
                 <ul>
-                    <li><a href="areas/deale.html">Deale</a></li>
-                    <li><a href="areas/annapolis.html">Annapolis</a></li>
-                    <li><a href="areas/edgewater.html">Edgewater</a></li>
-                    <li><a href="areas/dunkirk.html">Dunkirk</a></li>
-                    <li><a href="areas/chesapeake-beach.html">Chesapeake Beach &amp; North Beach</a></li>
-                    <li><a href="areas/shady-side.html">Shady Side</a></li>
-                    <li><a href="areas/huntingtown.html">Huntingtown &amp; Prince Frederick</a></li>
+                    <li><a href="/recurring-house-cleaning.html">Recurring House Cleaning</a></li>
+                    <li><a href="/deep-cleaning.html">Deep Cleaning</a></li>
+                    <li><a href="/office-storefront-cleaning.html">Small Office &amp; Storefront Cleaning</a></li>
                 </ul>
             </div>
         </div>
