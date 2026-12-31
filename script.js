@@ -205,8 +205,10 @@ document.querySelectorAll('.sg-year').forEach(function (el) { el.textContent = n
 // Last-minute short-clean openings banner. Slots drop off at their start time (Eastern).
 (function () {
     var slots = [
-        { label: 'Thu Dec 31 (1:45 to 3:45 PM)', until: Date.parse('2026-12-31T18:45:00Z') },
-        { label: 'Fri Jan 1 (12:30 to 3:30 PM)', until: Date.parse('2027-01-01T18:00:00Z') }
+        { label: 'Mon Jan 4 (2:15 to 3:45 PM)', until: Date.parse('2027-01-04T19:15:00Z') },
+        { label: 'Tue Jan 5 (1:15 to 3:45 PM)', until: Date.parse('2027-01-05T18:15:00Z') },
+        { label: 'Thu Jan 7 (2:15 to 3:45 PM)', until: Date.parse('2027-01-07T19:15:00Z') },
+        { label: 'Fri Jan 8 (1:15 to 3:45 PM)', until: Date.parse('2027-01-08T18:15:00Z') }
     ];
 
     function remainingLabels(now) {
@@ -214,16 +216,14 @@ document.querySelectorAll('.sg-year').forEach(function (el) { el.textContent = n
     }
 
     function formatMessage(labels) {
-        if (labels.length === 3) {
-            return 'Limited short-clean openings this week: ' + labels[0] + ', ' + labels[1] + ', and ' + labels[2] + '.';
-        }
-        if (labels.length === 2) {
-            return 'Limited short-clean openings this week: ' + labels[0] + ' and ' + labels[1] + '.';
-        }
+        if (labels.length === 0) return '';
         if (labels.length === 1) {
-            return 'Limited short-clean opening this week: ' + labels[0] + '.';
+            return 'Limited short-clean opening: ' + labels[0] + '.';
         }
-        return '';
+        var list = labels.length === 2
+            ? labels[0] + ' and ' + labels[1]
+            : labels.slice(0, -1).join(', ') + ', and ' + labels[labels.length - 1];
+        return 'Limited short-clean openings: ' + list + '.';
     }
 
     function injectStyles() {
