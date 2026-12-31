@@ -206,9 +206,9 @@ document.querySelectorAll('.sg-year').forEach(function (el) { el.textContent = n
 (function () {
     var slots = [
         { label: 'Mon Jan 4 (2:20 to 3:45 PM)', until: Date.parse('2027-01-04T19:20:00Z') },
-        { label: 'Tue Jan 5 (1:15 to 3:45 PM)', until: Date.parse('2027-01-05T18:15:00Z') },
-        { label: 'Thu Jan 7 (2:15 to 3:45 PM)', until: Date.parse('2027-01-07T19:15:00Z') },
-        { label: 'Fri Jan 8 (1:15 to 3:45 PM)', until: Date.parse('2027-01-08T18:15:00Z') }
+        { label: 'Tue Jan 5 (1:20 to 3:45 PM)', until: Date.parse('2027-01-05T18:20:00Z') },
+        { label: 'Thu Jan 7 (2:20 to 3:45 PM)', until: Date.parse('2027-01-07T19:20:00Z') },
+        { label: 'Fri Jan 8 (1:20 to 3:45 PM)', until: Date.parse('2027-01-08T18:20:00Z') }
     ];
 
     function remainingLabels(now) {
